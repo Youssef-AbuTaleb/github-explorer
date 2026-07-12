@@ -1,4 +1,4 @@
-import { useState, type SyntheticEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useAuth } from "../store/useAuth";
 import { useNavigate } from "react-router-dom";
 
@@ -8,7 +8,8 @@ export default function LoginPage() {
   const [enteredUsername, setEnteredUsername] = useState("");
   const [enteredPassword, setEnteredPassword] = useState("");
   const [loginError, setLoginError] = useState<string | null>(null);
-  const submitLogin = (e: SyntheticEvent<HTMLFormElement>) => {
+
+  const submitLogin = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (enteredPassword === "admin" && enteredUsername === "admin") {
       loginAuth();
@@ -17,32 +18,49 @@ export default function LoginPage() {
       setLoginError("Invalid username or password!");
     }
   };
+
   return (
-    <form onSubmit={(e) => submitLogin(e)}>
-      <div>
-        <label htmlFor="username">Username</label>
-        <input
-          onChange={(e) => setEnteredUsername(e.target.value)}
-          value={enteredUsername}
-          type="text"
-          placeholder="enter user name"
-          id="username"
-          name="username"
-        />
+    <div className="max-w-sm mx-auto mt-12 bg-gray-800 border border-gray-700 rounded-2xl p-8 flex flex-col gap-5">
+      <div className="text-center">
+        <h1 className="text-2xl font-bold text-white mb-1">Login</h1>
+        <p className="text-gray-400 text-sm">Sign in to view your favourites</p>
       </div>
-      <div>
-        <label htmlFor="password">Password</label>
-        <input
-          onChange={(e) => setEnteredPassword(e.target.value)}
-          value={enteredPassword}
-          type="password"
-          placeholder="enter user name"
-          id="password"
-          name="password"
-        />
-      </div>
-      <button>login</button>
-      {loginError && <p>{loginError}</p>}
-    </form>
+      <form onSubmit={submitLogin} className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1">
+          <label htmlFor="username" className="text-sm text-gray-300">
+            Username
+          </label>
+          <input
+            onChange={(e) => setEnteredUsername(e.target.value)}
+            value={enteredUsername}
+            type="text"
+            placeholder="admin"
+            id="username"
+            name="username"
+            className="bg-gray-900 text-white border border-gray-700 rounded-lg px-4 py-2 outline-none focus:border-blue-500 transition-colors"
+          />
+        </div>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="password" className="text-sm text-gray-300">
+            Password
+          </label>
+          <input
+            onChange={(e) => setEnteredPassword(e.target.value)}
+            value={enteredPassword}
+            type="password"
+            placeholder="admin"
+            id="password"
+            name="password"
+            className="bg-gray-900 text-white border border-gray-700 rounded-lg px-4 py-2 outline-none focus:border-blue-500 transition-colors"
+          />
+        </div>
+        {loginError && (
+          <p className="text-red-400 text-sm text-center">{loginError}</p>
+        )}
+        <button className="bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-medium transition-colors">
+          Login
+        </button>
+      </form>
+    </div>
   );
 }
