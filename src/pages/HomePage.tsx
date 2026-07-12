@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useDebounce } from "../hooks/useDebounce";
 import { searchUsers } from "../api/github";
+import { Link } from "react-router-dom";
 
 export default function HomePage() {
   const [search, setSearch] = useState("");
@@ -47,19 +48,21 @@ export default function HomePage() {
           </p>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {data.items.map((item) => (
-              <li
-                key={item.id}
-                className="bg-gray-800 border border-gray-700 rounded-xl p-4 flex items-center gap-4 hover:border-blue-500 transition-colors cursor-pointer"
-              >
-                <img
-                  src={item.avatar_url}
-                  alt={item.login}
-                  className="w-14 h-14 rounded-full"
-                />
-                <div>
-                  <p className="text-white font-semibold">{item.login}</p>
-                  <p className="text-gray-400 text-sm">{item.type}</p>
-                </div>
+              <li key={item.id}>
+                <Link
+                  className="bg-gray-800 border border-gray-700 rounded-xl p-4 flex items-center gap-4 hover:border-blue-500 transition-colors cursor-pointer"
+                  to={`/user/${item.login}`}
+                >
+                  <img
+                    src={item.avatar_url}
+                    alt={item.login}
+                    className="w-14 h-14 rounded-full"
+                  />
+                  <div>
+                    <p className="text-white font-semibold">{item.login}</p>
+                    <p className="text-gray-400 text-sm">{item.type}</p>
+                  </div>
+                </Link>
               </li>
             ))}
           </ul>

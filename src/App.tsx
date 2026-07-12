@@ -3,6 +3,8 @@ import Navbar from "./components/Navbar";
 import HomePage from "./pages/HomePage";
 import UserProfilePage from "./pages/UserProfilePage";
 import FavouritesPage from "./pages/FavouritesPage";
+import LoginPage from "./pages/LoginPage";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
@@ -12,7 +14,15 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/user/:username" element={<UserProfilePage />} />
-          <Route path="/favourites" element={<FavouritesPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route
+            path="/favourites"
+            element={
+              <ProtectedRoute>
+                <FavouritesPage />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
       </main>
     </div>
