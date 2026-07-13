@@ -6,17 +6,12 @@ interface FavouriteState {
   favUsers: GitHubUser[];
   addFavourite: (newUser: GitHubUser) => void;
   removeFavourite: (userId: number) => void;
-  isFavourite: (userId: number) => boolean;
 }
 
 export const useFavouriteStore = create<FavouriteState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       favUsers: [],
-      isFavourite: (userId: number) => {
-        const favUsers = get().favUsers;
-        return Boolean(favUsers.find((user) => user.id === userId));
-      },
       addFavourite: (newUser: GitHubUser) =>
         set((state) => ({ favUsers: [...state.favUsers, newUser] })),
       removeFavourite: (userId: number) =>
