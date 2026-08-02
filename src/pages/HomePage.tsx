@@ -41,7 +41,13 @@ export default function HomePage() {
         </div>
       )}
 
-      {data && (
+      {data && data.items.length === 0 && (
+        <div className="text-center text-gray-400 py-10">
+          No users found for "{debouncedSearch}". Try a different search.
+        </div>
+      )}
+
+      {data && data.items.length > 0 && (
         <div>
           <p className="text-gray-400 text-sm mb-4">
             {data.total_count.toLocaleString()} users found

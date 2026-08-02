@@ -26,6 +26,12 @@ const mockResults: GithubUsersListing = {
   ],
 };
 
+const mockEmptyResults: GithubUsersListing = {
+  total_count: 0,
+  incomplete_results: false,
+  items: [],
+};
+
 describe("HomePage", () => {
   beforeEach(() => {
     vi.mocked(searchUsers).mockReset();
@@ -60,6 +66,20 @@ describe("HomePage", () => {
 
     expect(searchUsers).toHaveBeenCalledWith("octocat");
   });
+
+  it("show empty message when there is no results", async () => {
+    vi.mocked(searchUsers).mockResolvedValue(mockEmptyResults);
+    const user = userEvent.setup();
+    renderWithProviders(<HomePage />);
+    await user.type(
+      screen.getByPlaceholderText("Search users..."),
+      "octocat",
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText(/No users found for/i)).toBeInTheDocument();
+    })
+  })
 
   it("shows an error message when the search fails", async () => {
     vi.mocked(searchUsers).mockRejectedValue(new Error("network error"));
