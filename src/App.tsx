@@ -5,7 +5,6 @@ import UserProfilePage from "./pages/UserProfilePage";
 import FavouritesPage from "./pages/FavouritesPage";
 import LoginPage from "./pages/LoginPage";
 import ProtectedRoute from "./components/ProtectedRoute";
-import Greeting from "./components/Greeting";
 
 function App() {
   return (
@@ -25,7 +24,6 @@ function App() {
             }
           />
         </Routes>
-        <Greeting />
       </main>
     </div>
   );
