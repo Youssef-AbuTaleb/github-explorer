@@ -58,8 +58,8 @@ describe("UserProfilePage", () => {
     vi.mocked(getUserProfile).mockReturnValue(new Promise(() => {}));
     vi.mocked(getUserRepos).mockReturnValue(new Promise(() => {}));
     renderWithProviders(<UserProfilePage />, {
-      route: "/users/octat",
-      path: "/users/:username",
+      route: "/user/octat",
+      path: "/user/:username",
     });
     expect(screen.getByText(/Loading profile.../i)).toBeInTheDocument();
   });
@@ -68,8 +68,8 @@ describe("UserProfilePage", () => {
     vi.mocked(getUserProfile).mockReturnValue(new Promise(() => {}));
     vi.mocked(getUserRepos).mockReturnValue(new Promise(() => {}));
     renderWithProviders(<UserProfilePage />, {
-      route: "/users/octat",
-      path: "/users/:username",
+      route: "/user/octat",
+      path: "/user/:username",
     });
     expect(screen.getByText(/Loading repos.../i)).toBeInTheDocument();
   });
@@ -78,8 +78,8 @@ describe("UserProfilePage", () => {
     vi.mocked(getUserProfile).mockResolvedValue(mockUserProfile);
     vi.mocked(getUserRepos).mockReturnValue(new Promise(() => {}));
     renderWithProviders(<UserProfilePage />, {
-      route: "/users/octat",
-      path: "/users/:username",
+      route: "/user/octat",
+      path: "/user/:username",
     });
 
     await waitFor(() => {
@@ -114,8 +114,8 @@ describe("UserProfilePage", () => {
     vi.mocked(getUserProfile).mockReturnValue(new Promise(() => {}));
     vi.mocked(getUserRepos).mockResolvedValue(mockRepos);
     renderWithProviders(<UserProfilePage />, {
-      route: "/users/octat",
-      path: "/users/:username",
+      route: "/user/octat",
+      path: "/user/:username",
     });
 
     await waitFor(() => {
@@ -136,8 +136,8 @@ describe("UserProfilePage", () => {
     vi.mocked(getUserProfile).mockRejectedValue(new Error("network error"));
     vi.mocked(getUserRepos).mockReturnValue(new Promise(() => {}));
     renderWithProviders(<UserProfilePage />, {
-      route: "/users/octat",
-      path: "/users/:username",
+      route: "/user/octat",
+      path: "/user/:username",
     });
     // Assert
     await waitFor(() => {
@@ -152,8 +152,8 @@ describe("UserProfilePage", () => {
     vi.mocked(getUserRepos).mockRejectedValue(new Error("network error"));
     vi.mocked(getUserProfile).mockReturnValue(new Promise(() => {}));
     renderWithProviders(<UserProfilePage />, {
-      route: "/users/octat",
-      path: "/users/:username",
+      route: "/user/octat",
+      path: "/user/:username",
     });
     // Assert
     await waitFor(() => {
@@ -169,8 +169,8 @@ describe("UserProfilePage", () => {
     vi.mocked(getUserProfile).mockResolvedValue(mockUserProfile);
     vi.mocked(getUserRepos).mockReturnValue(new Promise(() => {}));
     renderWithProviders(<UserProfilePage />, {
-      route: "/users/octat",
-      path: "/users/:username",
+      route: "/user/octat",
+      path: "/user/:username",
     });
 
     await waitFor(() => {
@@ -188,8 +188,8 @@ describe("UserProfilePage", () => {
     vi.mocked(getUserProfile).mockResolvedValue(mockUserProfile);
     vi.mocked(getUserRepos).mockReturnValue(new Promise(() => {}));
     renderWithProviders(<UserProfilePage />, {
-      route: "/users/octat",
-      path: "/users/:username",
+      route: "/user/octat",
+      path: "/user/:username",
     });
 
     await waitFor(() => {
@@ -210,8 +210,8 @@ describe("UserProfilePage", () => {
     vi.mocked(getUserProfile).mockResolvedValue(mockUserProfile);
     vi.mocked(getUserRepos).mockReturnValue(new Promise(() => {}));
     renderWithProviders(<UserProfilePage />, {
-      route: "/users/octat",
-      path: "/users/:username",
+      route: "/user/octat",
+      path: "/user/:username",
     });
     // Act
     await user.click(
@@ -235,8 +235,8 @@ describe("UserProfilePage", () => {
     vi.mocked(getUserProfile).mockResolvedValue(mockUserProfile);
     vi.mocked(getUserRepos).mockReturnValue(new Promise(() => {}));
     renderWithProviders(<UserProfilePage />, {
-      route: "/users/octat",
-      path: "/users/:username",
+      route: "/user/octat",
+      path: "/user/:username",
     });
     await user.click(
       await screen.findByRole("button", { name: /Remove from Favourites/i }),

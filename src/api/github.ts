@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios, { AxiosError } from "axios";
 import type {
   GitHubRepo,
   GitHubUserProfile,
@@ -27,4 +27,7 @@ export async function getUserRepos(username: string): Promise<GitHubRepo[]> {
   return api
     .get<GitHubRepo[]>(`/users/${username}/repos`)
     .then((res) => res.data);
+}
+export function isRateLimitError(error: unknown): boolean {
+  return error instanceof AxiosError && error.response?.status === 403;
 }

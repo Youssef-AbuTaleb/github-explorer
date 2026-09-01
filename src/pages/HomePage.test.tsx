@@ -8,9 +8,13 @@ import type { GithubUsersListing } from "../types/github";
 
 // Replace the entire api/github module with a fake version.
 // Every function it exports becomes a vi.fn() we control per-test.
-vi.mock("../api/github", () => ({
-  searchUsers: vi.fn(),
-}));
+vi.mock("../api/github", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../api/github")>();
+  return {
+    ...actual,          // keeps the real isRateLimitError
+    searchUsers: vi.fn(), // fakes only the network call
+  };
+});
 
 const mockResults: GithubUsersListing = {
   total_count: 1,

@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useDebounce } from "../hooks/useDebounce";
-import { searchUsers } from "../api/github";
+import { isRateLimitError, searchUsers } from "../api/github";
 import { Link } from "react-router-dom";
 
 export default function HomePage() {
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebounce<string>(search, 500);
 
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, error } = useQuery({
     queryKey: [debouncedSearch],
     queryFn: () => searchUsers(debouncedSearch),
     enabled: debouncedSearch.length > 0,
@@ -37,7 +37,9 @@ export default function HomePage() {
 
       {isError && (
         <div className="text-center text-red-400 py-10">
-          Something went wrong. Try again.
+          {isRateLimitError(error)
+            ? "GitHub's rate limit reached. Please wait a minute and try again."
+            : "Something went wrong. Try again."}
         </div>
       )}
 
